@@ -3551,3 +3551,14 @@ img {
         padding: var(--space-md);
     }
 }
+
+/* ============================================
+   40. AVIS — RETOURS À LA LIGNE DANS LA FENÊTRE
+   ============================================
+   Certains clients écrivent leur avis en plusieurs paragraphes. Les
+   retours à la ligne sont gardés tels quels dans le HTML : sur la carte
+   (texte coupé à 4 lignes) ils comptent comme de simples espaces, et
+   dans la fenêtre « Lire la suite » pre-line les réaffiche. */
+.avis-modal__texte {
+    white-space: pre-line;
+}
