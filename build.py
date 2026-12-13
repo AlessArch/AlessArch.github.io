@@ -3,14 +3,14 @@
 build.py — Propage partials/header.html et partials/footer.html
 dans toutes les pages HTML du site SWATT, injecte/maintient le
 script anti-flash du mode sombre et le preload des polices dans
-le <head>, et versionne les assets CSS/JS pour le cache navigateur.
+le <head>, versionne les assets CSS/JS pour le cache navigateur, et
+met à jour les <lastmod> du sitemap quand le contenu d'une page change.
 
 Usage :
     python3 build.py
 
-À lancer à chaque fois que header.html, footer.html, main.css,
-un script JS ou le script anti-flash est modifié, AVANT de
-commit/push. Les fichiers HTML à la racine sont mis à jour sur place.
+À lancer après TOUTE modification du site (contenu d'une page compris,
+pour que le sitemap reste à jour), AVANT de commit/push. Les fichiers HTML à la racine sont mis à jour sur place.
 """
 
 import re
@@ -194,11 +194,131 @@ def traiter_fichier(chemin):
         print(f"  ✓ {nom_fichier}")
 
 
+# --- Sitemap : <lastmod> par empreinte de contenu ---
+# Google se sert de <lastmod> pour savoir quelles pages revenir lire en
+# priorité, à condition que la date soit fiable. On ne la change donc que
+# quand le CONTENU d'une page change : <title>, meta description et <main>.
+# Le header, le footer et les ?v= du cache-busting sont exclus, sinon une
+# retouche de CSS ferait croire que les 13 pages ont changé le même jour.
+#
+# L'état (empreinte + date de chaque page) est gardé dans sitemap-etat.json,
+# à commiter avec le reste : c'est la mémoire d'un build à l'autre.
+SITEMAP = os.path.join(RACINE, "sitemap.xml")
+ETAT_SITEMAP = os.path.join(RACINE, "sitemap-etat.json")
+DOMAINE = "https://www.swatt-landes.fr"
+
+MOTIF_URL = re.compile(r"(<url>\s*<loc>([^<]+)</loc>)(\s*<lastmod>[^<]*</lastmod>)?")
+MOTIF_TITRE = re.compile(r"<title>.*?</title>", re.S)
+MOTIF_DESC = re.compile(r'<meta name="description"[^>]*>')
+MOTIF_MAIN = re.compile(r"<main\b.*?</main>", re.S)
+
+
+def empreinte_contenu(chemin=None, texte=None):
+    """Hash du contenu éditorial d'une page (titre + description + <main>).
+    Accepte un chemin de fichier, ou directement le HTML via `texte`."""
+    if texte is None:
+        with open(chemin, encoding="utf-8") as f:
+            texte = f.read()
+    html = texte
+    morceaux = []
+    for motif in (MOTIF_TITRE, MOTIF_DESC, MOTIF_MAIN):
+        m = motif.search(html)
+        morceaux.append(m.group(0) if m else "")
+    texte = "\n".join(morceaux)
+    texte = re.sub(r"\?v=[0-9a-f]+", "", texte)   # neutralise le cache-busting
+    texte = re.sub(r"\s+", " ", texte)            # neutralise l'indentation (Prettier)
+    return hashlib.md5(texte.encode("utf-8")).hexdigest()
+
+
+def date_initiale(chemin, h):
+    """Date de départ pour une page jamais vue (premier build, ou page
+    nouvelle) : la date du dernier commit Git qui l'a touchée si son contenu
+    éditorial est identique à la version commitée, sinon aujourd'hui.
+    On compare le contenu et pas le fichier : un simple changement de
+    footer ne doit pas faire passer une page pour « modifiée »."""
+    import subprocess
+    from datetime import date
+    rel = os.path.relpath(chemin, RACINE)
+    try:
+        version_commit = subprocess.run(
+            ["git", "show", f"HEAD:{rel}"],
+            cwd=RACINE, capture_output=True, text=True, check=True
+        ).stdout
+        if empreinte_contenu(texte=version_commit) == h:
+            jour = subprocess.run(
+                ["git", "log", "-1", "--format=%cs", "--", rel],
+                cwd=RACINE, capture_output=True, text=True, check=True
+            ).stdout.strip()
+            if jour:
+                return jour
+    except (OSError, subprocess.CalledProcessError):
+        pass  # page absente du dernier commit, ou Git indisponible
+    return date.today().isoformat()
+
+
+def mettre_a_jour_sitemap():
+    import json
+    from datetime import date
+
+    if not os.path.exists(SITEMAP):
+        print("  ⚠️  sitemap.xml introuvable, lastmod non mis à jour")
+        return
+    try:
+        with open(ETAT_SITEMAP, encoding="utf-8") as f:
+            etat = json.load(f)
+    except FileNotFoundError:
+        etat = {}
+
+    with open(SITEMAP, encoding="utf-8") as f:
+        xml = f.read()
+
+    aujourdhui = date.today().isoformat()
+    changements = []
+
+    def remplacer(match):
+        debut_url, loc = match.group(1), match.group(2).strip()
+        chemin_url = loc.replace(DOMAINE, "") or "/"
+        fichier = "index.html" if chemin_url == "/" else chemin_url.lstrip("/")
+        chemin = os.path.join(RACINE, fichier)
+        if not os.path.exists(chemin):
+            print(f"  ⚠️  sitemap : {fichier} n'existe pas (URL {loc})")
+            return match.group(0)
+
+        h = empreinte_contenu(chemin)
+        precedent = etat.get(fichier)
+        if precedent is None:
+            jour = date_initiale(chemin, h)
+        elif precedent["hash"] != h:
+            jour = aujourdhui
+        else:
+            jour = precedent["lastmod"]
+        if precedent is None or precedent["hash"] != h:
+            changements.append(f"{fichier} → {jour}")
+        etat[fichier] = {"hash": h, "lastmod": jour}
+        return f"{debut_url}\n    <lastmod>{jour}</lastmod>"
+
+    xml = MOTIF_URL.sub(remplacer, xml)
+
+    with open(SITEMAP, "w", encoding="utf-8") as f:
+        f.write(xml)
+    with open(ETAT_SITEMAP, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(etat.items())), f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+    if changements:
+        print("Sitemap — lastmod mis à jour :")
+        for c in changements:
+            print(f"  ✓ {c}")
+    else:
+        print("Sitemap — aucun contenu modifié, lastmod inchangés.")
+
+
 def main():
     fichiers = sorted(glob.glob(os.path.join(RACINE, "*.html")))
     print(f"Génération du header/footer sur {len(fichiers)} page(s)...")
     for chemin in fichiers:
         traiter_fichier(chemin)
+    mettre_a_jour_sitemap()
     print("Terminé.")
 
 
