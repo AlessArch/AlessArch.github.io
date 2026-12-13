@@ -3364,3 +3364,22 @@ img {
         margin: 0 var(--space-2xs) 0 auto;
     }
 }
+
+/* ============================================
+   38. LIENS DANS LE TEXTE COURANT (ACCUEIL)
+   ============================================
+   Lien contextuel de la présentation vers /panneaux-solaires.html.
+   Couleur du texte conservée, soulignement jaune de la marque pour
+   qu'il se repère sans casser le paragraphe. Le jaune ne sert qu'au
+   trait, jamais au texte : pas de souci de contraste. */
+.presentation__accroche a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-jaune);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.presentation__accroche a:hover {
+    text-decoration-color: currentColor;
+}
