@@ -3383,3 +3383,171 @@ img {
 .presentation__accroche a:hover {
     text-decoration-color: currentColor;
 }
+
+/* ============================================
+   39. BLOG — LISTE DES ARTICLES ET PAGE ARTICLE
+   ============================================
+   L'article réutilise .page-hero, .prestation-intro et .cta-final.
+   Seule la typographie du texte long est ajoutée ici : intertitres,
+   listes, chiffres-clés et graphiques (figure + légende).
+   Couleurs via --color-texte / --color-titre : le mode sombre suit. */
+.article__fil {
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-blanc);
+    opacity: 0.8;
+}
+
+.article__fil a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-jaune);
+    text-underline-offset: 3px;
+}
+
+.article__corps {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.article__corps p,
+.article__corps li {
+    font-size: var(--font-size-md);
+    color: var(--color-texte);
+    line-height: 1.8;
+}
+
+.article__corps p + p {
+    margin-top: var(--space-sm);
+}
+
+.article__corps h2 {
+    margin: var(--space-xl) 0 var(--space-sm);
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    color: var(--color-titre);
+    line-height: 1.3;
+}
+
+.article__corps ul {
+    margin: var(--space-sm) 0;
+    padding-left: var(--space-md);
+    list-style: disc;
+}
+
+.article__corps li + li {
+    margin-top: var(--space-xs);
+}
+
+.article__corps a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-jaune);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.article__corps a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* Chiffres-clés : encadré noir à liseré jaune, comme .constat-cle */
+.article__corps .article__chiffres {
+    margin: var(--space-md) 0;
+    padding: var(--space-md) var(--space-lg);
+    list-style: none;
+    background-color: var(--color-noir);
+    border-left: 4px solid var(--color-jaune);
+    border-radius: var(--radius-sm);
+}
+
+.article__corps .article__chiffres li {
+    color: var(--color-blanc);
+}
+
+.article__corps .article__chiffres strong {
+    color: var(--color-jaune);
+}
+
+.article__figure {
+    margin: var(--space-lg) 0;
+}
+
+.article__figure img {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.article__figure figcaption {
+    max-width: 520px;
+    margin: var(--space-xs) auto 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-texte);
+    line-height: 1.6;
+}
+
+/* Liste des articles (/blog/) */
+.blog-liste {
+    display: grid;
+    gap: var(--space-md);
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.blog-carte {
+    padding: var(--space-lg);
+    background-color: var(--color-gris-clair);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--color-jaune);
+}
+
+.blog-carte__meta {
+    font-size: var(--font-size-sm);
+    color: var(--color-texte);
+}
+
+.blog-carte__titre {
+    margin: var(--space-xs) 0;
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    line-height: 1.3;
+}
+
+.blog-carte__titre a {
+    color: var(--color-titre);
+    text-decoration: none;
+}
+
+.blog-carte__titre a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-jaune);
+}
+
+.blog-carte__resume {
+    color: var(--color-texte);
+    line-height: 1.7;
+}
+
+.blog-carte__lien {
+    display: inline-block;
+    margin-top: var(--space-sm);
+    font-weight: 700;
+    color: var(--color-jaune-texte);
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .article__corps p,
+    .article__corps li {
+        font-size: var(--font-size-base);
+    }
+
+    .article__corps .article__chiffres,
+    .blog-carte {
+        padding: var(--space-md);
+    }
+}
