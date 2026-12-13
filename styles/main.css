@@ -3594,3 +3594,19 @@ img {
         gap: var(--space-xs);
     }
 }
+
+/* ============================================
+   42. LIEN DE VÉRIFICATION RGE (BARRE DE RÉASSURANCE)
+   ============================================
+   « QualiPV & QualiPAC — vérifier » renvoie vers la fiche officielle
+   Qualit'EnR. Même couleur que le texte du bandeau, soulignement jaune. */
+.reassurance__lien {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-jaune);
+    text-underline-offset: 3px;
+}
+
+.reassurance__lien:hover {
+    text-decoration-color: currentColor;
+}
