@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- SWATT: anti-flash mode sombre -->
+    <script>
+    (function () {
+        var theme = localStorage.getItem('swatt-theme');
+        if (theme === 'dark' || theme === 'light') {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+    })();
+    </script>
+    <!-- /SWATT: anti-flash mode sombre -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#F8DA49">
+
+    <!-- SEO -->
+    <title>Blog solaire et climatisation dans les Landes | SWATT</title>
+    <meta name="description" content="Conseils et chiffres réels sur le solaire, la climatisation et l'autoconsommation dans les Landes, par l'équipe SWATT de Biscarrosse et Parentis-en-Born.">
+    <meta name="author" content="SWATT Énergie Photovoltaïque">
+
+    <link rel="canonical" href="https://www.swatt-landes.fr/blog/">
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content="website">
+    <meta property="og:url"         content="https://www.swatt-landes.fr/blog/">
+    <meta property="og:title"       content="Blog solaire et climatisation dans les Landes | SWATT">
+    <meta property="og:description" content="Conseils et chiffres réels sur le solaire, la climatisation et l'autoconsommation dans les Landes, par l'équipe SWATT de Biscarrosse et Parentis-en-Born.">
+    <meta property="og:image"       content="https://www.swatt-landes.fr/assets/og-image.jpg">
+    <meta property="og:locale"      content="fr_FR">
+    <meta property="og:site_name"   content="SWATT Énergie Photovoltaïque">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/assets/logo.ico">
+
+    <!-- Styles -->
+    <!-- SWATT: preload polices -->
+    <link rel="preload" href="/assets/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/inter-v20-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- /SWATT: preload polices -->
+    <link rel="stylesheet" href="/styles/main.css?v=b3c5ed37">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Le blog SWATT",
+      "url": "https://www.swatt-landes.fr/blog/",
+      "inLanguage": "fr-FR",
+      "publisher": {
+        "@type": "Organization",
+        "name": "SWATT Énergie Photovoltaïque",
+        "url": "https://www.swatt-landes.fr/"
+      }
+    }
+    </script>
+</head>
+<body>
+    <header class="header">
+    <nav class="nav" aria-label="Navigation principale">
+        <a href="/index.html" class="nav__logo">
+            <img src="/assets/logo_sans_fond.png" alt="SWATT Énergie Photovoltaïque" width="120" height="50">
+        </a>
+
+        <ul id="nav-list" class="nav__list">
+            <li><a href="/equipe.html" class="nav__link">L'équipe</a></li>
+            <li class="nav__item--dropdown">
+                <a href="/panneaux-solaires.html" class="nav__link nav__link--dropdown">
+                    Nos prestations
+                    <svg class="nav__dropdown-icone" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </a>
+                <ul class="nav__dropdown">
+                    <li><a href="/panneaux-solaires.html" class="nav__dropdown-lien">Panneaux photovoltaïques</a></li>
+                    <li><a href="/climatisation-gainable.html" class="nav__dropdown-lien">Climatisation gainable</a></li>
+                    <li><a href="/climatisation.html" class="nav__dropdown-lien">Climatisation</a></li>
+                    <li><a href="/thermodynamique.html" class="nav__dropdown-lien">Thermodynamique</a></li>
+                </ul>
+            </li>
+            <li><a href="/realisations.html" class="nav__link">Chantiers réalisés</a></li>
+            <li><a href="/zone-intervention.html" class="nav__link">Zone d'intervention</a></li>
+            <li><a href="/faq.html" class="nav__link">FAQ</a></li>
+            <li class="nav__list--actions-mobile"><a href="/simulateur.html" class="nav__link nav__link--primary">Simulateur</a></li>
+            <li class="nav__list--actions-mobile"><a href="/contact.html" class="nav__link nav__link--outline">Nous contacter</a></li>
+        </ul>
+
+        <div class="nav__actions">
+            <a href="/simulateur.html" class="nav__link nav__link--primary">Simulateur</a>
+            <a href="/contact.html" class="nav__link nav__link--outline">Nous contacter</a>
+        </div>
+
+        <button class="nav__theme-toggle" type="button" aria-label="Activer le mode sombre">
+            <svg class="nav__theme-toggle-icone nav__theme-toggle-icone--soleil" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg class="nav__theme-toggle-icone nav__theme-toggle-icone--lune" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+        </button>
+
+        <button class="nav__hamburger"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false"
+                aria-controls="nav-list">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+</header>
+
+    <main>
+        <!-- HERO -->
+        <section class="page-hero">
+            <div class="page-hero__inner">
+                <h1 class="page-hero__titre">Le blog SWATT : solaire et climatisation dans les Landes</h1>
+                <p class="page-hero__sous-titre">Des réponses concrètes aux questions qu'on nous pose sur les chantiers, avec les chiffres de nos installations dans le nord des Landes.</p>
+            </div>
+        </section>
+
+        <!-- LISTE DES ARTICLES -->
+        <section class="prestation-intro">
+            <div class="blog-liste">
+                <!-- ============================================================
+                     AJOUTER UN NOUVEL ARTICLE ICI (en haut = le plus récent)
+                     Copier une carte .blog-carte et changer lien, date, titre, résumé.
+                ============================================================ -->
+
+                <article class="blog-carte">
+                    <p class="blog-carte__meta"><time datetime="2026-12-13">13 décembre 2026</time> · Panneaux solaires</p>
+                    <h2 class="blog-carte__titre"><a href="/blog/panneaux-solaires-hiver-landes.html">Panneaux solaires en hiver dans les Landes : combien ça produit vraiment ?</a></h2>
+                    <p class="blog-carte__resume">Les chiffres réels de décembre de deux installations de 3 kWc à Biscarrosse et à Parentis-en-Born, et comment profiter au mieux de la production d'hiver.</p>
+                    <a href="/blog/panneaux-solaires-hiver-landes.html" class="blog-carte__lien" aria-hidden="true" tabindex="-1">Lire l'article →</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+    <div class="footer__inner">
+        <div class="footer__brand">
+            <img src="/assets/logo_sans_fond.png" alt="SWATT Énergie Photovoltaïque" width="140" height="auto" loading="lazy" class="footer__logo">
+            <p class="footer__tagline">Installation solaire, climatisation<br>et thermodynamique dans les Landes.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Navigation secondaire">
+            <ul class="footer__links">
+                <li><a href="/equipe.html">L'équipe</a></li>
+                <li><a href="/panneaux-solaires.html">Panneaux solaires</a></li>
+                <li><a href="/climatisation.html">Climatisation</a></li>
+                <li><a href="/climatisation-gainable.html">Gainable</a></li>
+                <li><a href="/thermodynamique.html">Thermodynamique</a></li>
+                <li><a href="/realisations.html">Chantiers réalisés</a></li>
+                <li><a href="/zone-intervention.html">Zone d'intervention</a></li>
+                <li><a href="/aides-panneaux-solaires.html">Aides &amp; autoconsommation</a></li>
+                <li><a href="/faq.html">FAQ</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/contact.html">Nous contacter</a></li>
+                <li><a href="/simulateur.html">Simulateur</a></li>
+            </ul>
+        </nav>
+        <div class="footer__contact">
+            <p><a href="tel:+33650547158">+33 6 50 54 71 58</a></p>
+            <p><a href="mailto:contact@swatt-landes.fr">contact@swatt-landes.fr</a></p>
+            <p>Biscarrosse &amp; Parentis-en-Born</p>
+            <div class="footer__social">
+                <a href="https://www.facebook.com/profile.php?id=61558687640700" target="_blank" rel="noopener noreferrer" aria-label="Facebook SWATT">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                    </svg>
+                </a>
+                <a href="https://instagram.com/swatt.landes" target="_blank" rel="noopener noreferrer" aria-label="Instagram SWATT">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <p>&copy; <span id="footer-year"></span> SWATT Énergie Photovoltaïque. Tous droits réservés.</p>
+        <a href="/mentions-legales.html">Mentions légales</a>
+    </div>
+</footer>
+
+    <script src="/scripts/nav.js?v=407b8214"></script>
+</body>
+</html>

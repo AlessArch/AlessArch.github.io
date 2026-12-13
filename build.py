@@ -107,12 +107,12 @@ def versionner_assets(contenu):
     return contenu_maj, nb > 0
 
 
-def header_pour_page(nom_fichier):
+def header_pour_page(chemin_relatif):
     """Retourne le HTML du header avec aria-current="page" ajouté
     sur le(s) lien(s) qui pointent vers la page courante — sauf le
     lien bascule du menu déroulant "Nos prestations", qui ne se
     marque jamais lui-même."""
-    cible = f'/{nom_fichier}'
+    cible = f'/{chemin_relatif}'
 
     def ajouter_aria_current(match):
         balise_a = match.group(0)
@@ -157,7 +157,7 @@ def injecter_bloc_head(contenu, marqueur_debut, marqueur_fin, bloc, ancre, avant
 
 
 def traiter_fichier(chemin):
-    nom_fichier = os.path.basename(chemin)
+    nom_fichier = os.path.relpath(chemin, RACINE).replace(os.sep, "/")
     with open(chemin, encoding="utf-8") as f:
         contenu = f.read()
 
@@ -278,7 +278,9 @@ def mettre_a_jour_sitemap():
     def remplacer(match):
         debut_url, loc = match.group(1), match.group(2).strip()
         chemin_url = loc.replace(DOMAINE, "") or "/"
-        fichier = "index.html" if chemin_url == "/" else chemin_url.lstrip("/")
+        fichier = chemin_url.lstrip("/")
+        if fichier == "" or fichier.endswith("/"):
+            fichier += "index.html"   # "/" → index.html, "/blog/" → blog/index.html
         chemin = os.path.join(RACINE, fichier)
         if not os.path.exists(chemin):
             print(f"  ⚠️  sitemap : {fichier} n'existe pas (URL {loc})")
@@ -314,7 +316,9 @@ def mettre_a_jour_sitemap():
 
 
 def main():
+    # Pages à la racine + articles du blog (sous-dossier /blog/).
     fichiers = sorted(glob.glob(os.path.join(RACINE, "*.html")))
+    fichiers += sorted(glob.glob(os.path.join(RACINE, "blog", "*.html")))
     print(f"Génération du header/footer sur {len(fichiers)} page(s)...")
     for chemin in fichiers:
         traiter_fichier(chemin)
