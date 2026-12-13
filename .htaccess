@@ -44,6 +44,14 @@ RewriteRule ^politique-de-confidentialite/?$ /mentions-legales.html [L,R=301]
 # L'accueil WordPress avait aussi une URL propre, en plus de la racine.
 RewriteRule ^page-daccueil-swatt-energie/?$ / [L,R=301]
 
+# ============================================
+# Redirections 301 — pages renommées du site statique
+# ============================================
+# Décembre 2026 : la page aides passe sur une URL permanente, sans année.
+# Le titre et le contenu changent chaque année ; l'URL ne bouge plus, donc
+# l'ancienneté et les liens accumulés par la page restent acquis.
+RewriteRule ^autoconsommation-2026\.html$ /aides-panneaux-solaires.html [L,R=301]
+
 # Ancien flux RSS WordPress.
 RewriteRule ^feed/?$ / [L,R=301]
 
