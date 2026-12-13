@@ -26,7 +26,10 @@
     <link rel="preload" href="/assets/fonts/inter-v20-latin-700.woff2" as="font" type="font/woff2" crossorigin>
     <!-- /SWATT: preload polices -->
     <link rel="stylesheet" href="/styles/main.css?v=6d4d6f16">
-</head>
+<!-- SWATT: mesure d'audience (Umami) -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="0fbc779d-ef55-4c09-9c81-28b7e52e9c40" data-domains="www.swatt-landes.fr,swatt-landes.fr"></script>
+    <!-- /SWATT: mesure d'audience (Umami) -->
+    </head>
 <body>
 
     <header class="header">
@@ -54,13 +57,13 @@
             <li><a href="/realisations.html" class="nav__link">Chantiers réalisés</a></li>
             <li><a href="/zone-intervention.html" class="nav__link">Zone d'intervention</a></li>
             <li><a href="/faq.html" class="nav__link">FAQ</a></li>
-            <li class="nav__list--actions-mobile"><a href="/simulateur.html" class="nav__link nav__link--primary">Simulateur</a></li>
-            <li class="nav__list--actions-mobile"><a href="/contact.html" class="nav__link nav__link--outline">Nous contacter</a></li>
+            <li class="nav__list--actions-mobile"><a data-umami-event="Clic simulateur" href="/simulateur.html" class="nav__link nav__link--primary">Simulateur</a></li>
+            <li class="nav__list--actions-mobile"><a data-umami-event="Clic contact" href="/contact.html" class="nav__link nav__link--outline">Nous contacter</a></li>
         </ul>
 
         <div class="nav__actions">
-            <a href="/simulateur.html" class="nav__link nav__link--primary">Simulateur</a>
-            <a href="/contact.html" class="nav__link nav__link--outline">Nous contacter</a>
+            <a data-umami-event="Clic simulateur" href="/simulateur.html" class="nav__link nav__link--primary">Simulateur</a>
+            <a data-umami-event="Clic contact" href="/contact.html" class="nav__link nav__link--outline">Nous contacter</a>
         </div>
 
         <button class="nav__theme-toggle" type="button" aria-label="Activer le mode sombre">
@@ -102,8 +105,8 @@
                         <strong>SWATT</strong>, société par actions simplifiée (SAS)<br>
                         SIRET : 980 710 297 00014<br>
                         Siège social : 141 rue de la Calle, 40160 Parentis-en-Born, France<br>
-                        Téléphone : <a href="tel:+33650547158">+33 6 50 54 71 58</a><br>
-                        Email : <a href="mailto:contact@swatt-landes.fr">contact@swatt-landes.fr</a>
+                        Téléphone : <a data-umami-event="Appel téléphone" href="tel:+33650547158">+33 6 50 54 71 58</a><br>
+                        Email : <a data-umami-event="Clic e-mail" href="mailto:contact@swatt-landes.fr">contact@swatt-landes.fr</a>
                     </p>
                     <p>Directeur de la publication : Steeve Weinstoerffer, Président de SWATT.</p>
                 </article>
@@ -126,14 +129,15 @@
                 <article class="mentions__bloc">
                     <h2 class="mentions__titre">4. Données personnelles et sous-traitants</h2>
                     <p>SWATT s'engage à respecter la confidentialité des données personnelles collectées sur ce site, conformément au Règlement général sur la protection des données (RGPD).</p>
-                    <p><strong>Formulaire de contact</strong> — Les informations transmises via le formulaire de la page <a href="/contact.html">Contact</a> sont traitées par Formspree (Formspree, Inc., États-Unis) pour acheminement de votre demande vers SWATT. Elles ne sont utilisées que pour répondre à votre demande et ne sont ni cédées ni exploitées à d'autres fins.</p>
-                    <p><strong>Simulateur en ligne</strong> — La page <a href="/simulateur.html">Simulateur</a> intègre un outil fourni par Reonic, qui traite les données saisies dans le cadre de la simulation (adresse, consommation, etc.) pour produire une estimation personnalisée.</p>
-                    <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition sur les données vous concernant. Pour l'exercer, contactez <a href="mailto:contact@swatt-landes.fr">contact@swatt-landes.fr</a>.</p>
+                    <p><strong>Formulaire de contact</strong> — Les informations transmises via le formulaire de la page <a data-umami-event="Clic contact" href="/contact.html">Contact</a> sont traitées par Formspree (Formspree, Inc., États-Unis) pour acheminement de votre demande vers SWATT. Elles ne sont utilisées que pour répondre à votre demande et ne sont ni cédées ni exploitées à d'autres fins.</p>
+                    <p><strong>Simulateur en ligne</strong> — La page <a data-umami-event="Clic simulateur" href="/simulateur.html">Simulateur</a> intègre un outil fourni par Reonic, qui traite les données saisies dans le cadre de la simulation (adresse, consommation, etc.) pour produire une estimation personnalisée.</p>
+                    <p><strong>Mesure d'audience</strong> — Le site utilise Umami (cloud.umami.is) pour compter les visites : pages consultées, site ou moteur de recherche d'origine, type d'appareil, et clics sur les boutons d'appel, d'e-mail, de contact et du simulateur. Umami ne dépose aucun cookie et ne collecte pas de données personnelles permettant de vous identifier.</p>
+                    <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition sur les données vous concernant. Pour l'exercer, contactez <a data-umami-event="Clic e-mail" href="mailto:contact@swatt-landes.fr">contact@swatt-landes.fr</a>.</p>
                 </article>
 
                 <article class="mentions__bloc">
                     <h2 class="mentions__titre">5. Cookies</h2>
-                    <p>Ce site n'utilise aucun cookie de suivi ni outil d'analyse de trafic. Aucune donnée de navigation n'est collectée à des fins publicitaires ou statistiques.</p>
+                    <p>Ce site ne dépose aucun cookie de suivi ni cookie publicitaire. La mesure d'audience décrite à la section 4 fonctionne sans cookie et ne sert qu'à des statistiques de fréquentation.</p>
                 </article>
 
                 <article class="mentions__bloc">
@@ -163,13 +167,13 @@
                 <li><a href="/aides-panneaux-solaires.html">Aides &amp; autoconsommation</a></li>
                 <li><a href="/faq.html">FAQ</a></li>
                 <li><a href="/blog/">Blog</a></li>
-                <li><a href="/contact.html">Nous contacter</a></li>
-                <li><a href="/simulateur.html">Simulateur</a></li>
+                <li><a data-umami-event="Clic contact" href="/contact.html">Nous contacter</a></li>
+                <li><a data-umami-event="Clic simulateur" href="/simulateur.html">Simulateur</a></li>
             </ul>
         </nav>
         <div class="footer__contact">
-            <p><a href="tel:+33650547158">+33 6 50 54 71 58</a></p>
-            <p><a href="mailto:contact@swatt-landes.fr">contact@swatt-landes.fr</a></p>
+            <p><a data-umami-event="Appel téléphone" href="tel:+33650547158">+33 6 50 54 71 58</a></p>
+            <p><a data-umami-event="Clic e-mail" href="mailto:contact@swatt-landes.fr">contact@swatt-landes.fr</a></p>
             <p>Biscarrosse &amp; Parentis-en-Born</p>
             <div class="footer__social">
                 <a href="https://www.facebook.com/profile.php?id=61558687640700" target="_blank" rel="noopener noreferrer" aria-label="Facebook SWATT">

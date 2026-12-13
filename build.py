@@ -3,7 +3,8 @@
 build.py — Propage partials/header.html et partials/footer.html
 dans toutes les pages HTML du site SWATT, injecte/maintient le
 script anti-flash du mode sombre et le preload des polices dans
-le <head>, versionne les assets CSS/JS pour le cache navigateur, et
+le <head>, ajoute la mesure d'audience Umami, versionne les assets CSS/JS
+pour le cache navigateur, et
 met à jour les <lastmod> du sitemap quand le contenu d'une page change.
 
 Usage :
@@ -107,6 +108,42 @@ def versionner_assets(contenu):
     return contenu_maj, nb > 0
 
 
+# --- Mesure d'audience : Umami (sans cookie) ---
+# Script injecté juste avant </head> sur toutes les pages. data-domains limite
+# la mesure au vrai site : les aperçus en local (Live Server) ne comptent pas.
+MARQUEUR_DEBUT_UMAMI = "<!-- SWATT: mesure d'audience (Umami) -->"
+MARQUEUR_FIN_UMAMI = "<!-- /SWATT: mesure d'audience (Umami) -->"
+UMAMI_ID = "0fbc779d-ef55-4c09-9c81-28b7e52e9c40"
+
+SCRIPT_UMAMI = f"""{MARQUEUR_DEBUT_UMAMI}
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="www.swatt-landes.fr,swatt-landes.fr"></script>
+    {MARQUEUR_FIN_UMAMI}"""
+
+# Clics mesurés comme « événements » Umami : appel, e-mail, simulateur,
+# contact. On ajoute data-umami-event sur les liens concernés ; le script
+# Umami s'occupe du reste (il attend l'envoi avant de changer de page).
+EVENEMENTS_LIENS = [
+    (re.compile(r'href="tel:'), "Appel téléphone"),
+    (re.compile(r'href="mailto:'), "Clic e-mail"),
+    (re.compile(r'href="/simulateur\.html"'), "Clic simulateur"),
+    (re.compile(r'href="/contact\.html"'), "Clic contact"),
+]
+MOTIF_BALISE_A = re.compile(r"<a\s[^>]*>")
+
+
+def marquer_evenements(contenu):
+    """Ajoute data-umami-event sur les liens à suivre (idempotent)."""
+    def remplacer(match):
+        balise = match.group(0)
+        if "data-umami-event" in balise:
+            return balise
+        for motif, nom in EVENEMENTS_LIENS:
+            if motif.search(balise):
+                return balise[:2] + f' data-umami-event="{nom}"' + balise[2:]
+        return balise
+    return MOTIF_BALISE_A.sub(remplacer, contenu)
+
+
 def header_pour_page(chemin_relatif):
     """Retourne le HTML du header avec aria-current="page" ajouté
     sur le(s) lien(s) qui pointent vers la page courante — sauf le
@@ -178,6 +215,11 @@ def traiter_fichier(chemin):
         PRELOAD_POLICES, ANCRE_CSS, avant=True
     )
     contenu, ok_version = versionner_assets(contenu)
+    contenu, ok_umami = injecter_bloc_head(
+        contenu, MARQUEUR_DEBUT_UMAMI, MARQUEUR_FIN_UMAMI,
+        SCRIPT_UMAMI, "</head>", avant=True
+    )
+    contenu = marquer_evenements(contenu)
 
     if not ok_header:
         print(f"  ⚠️  {nom_fichier} : aucun <header class=\"header\"> trouvé, ignoré")
@@ -188,7 +230,10 @@ def traiter_fichier(chemin):
     if not ok_preload:
         print(f"  ⚠️  {nom_fichier} : lien vers main.css introuvable, preload non injecté")
 
-    if ok_header or ok_footer or ok_theme or ok_preload or ok_version:
+    if not ok_umami:
+        print(f"  ⚠️  {nom_fichier} : </head> introuvable, Umami non injecté")
+
+    if ok_header or ok_footer or ok_theme or ok_preload or ok_version or ok_umami:
         with open(chemin, "w", encoding="utf-8") as f:
             f.write(contenu)
         print(f"  ✓ {nom_fichier}")
@@ -226,6 +271,7 @@ def empreinte_contenu(chemin=None, texte=None):
         morceaux.append(m.group(0) if m else "")
     texte = "\n".join(morceaux)
     texte = re.sub(r"\?v=[0-9a-f]+", "", texte)   # neutralise le cache-busting
+    texte = re.sub(r' data-umami-event="[^"]*"', "", texte)  # suivi des clics ≠ contenu
     texte = re.sub(r"\s+", " ", texte)            # neutralise l'indentation (Prettier)
     return hashlib.md5(texte.encode("utf-8")).hexdigest()
 
