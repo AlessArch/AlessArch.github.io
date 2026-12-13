@@ -283,8 +283,11 @@ img {
     display: none;
 }
 
-/* --- Mobile --- */
-@media (max-width: 768px) {
+/* --- Mobile et tablette (menu hamburger) ---
+   Point de rupture du menu à 1099px, et non 768px comme le reste du site :
+   en dessous de ~1100px, les 5 liens + les 2 boutons ne tiennent plus sur
+   une ligne (voir section 41). */
+@media (max-width: 1099px) {
 
     .nav__actions {
         display: none;
@@ -3356,7 +3359,7 @@ img {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1099px) {
     .nav__theme-toggle {
         /* .nav__actions (qui portait le margin-left:auto) disparaît ici :
            c'est ce bouton qui doit maintenant se pousser vers la droite,
@@ -3561,4 +3564,33 @@ img {
    dans la fenêtre « Lire la suite » pre-line les réaffiche. */
 .avis-modal__texte {
     white-space: pre-line;
+}
+
+
+/* ============================================
+   41. MENU — ÉCRANS D'ORDINATEUR MOYENS (1100-1439px)
+   ============================================
+   Le menu est centré en position absolue (section 3). Sous ~1440px, il
+   finissait par passer sous les boutons « Simulateur » / « Nous contacter ».
+   Ici, il reprend sa place dans le flux, entre le logo et les boutons,
+   avec un espacement réduit : plus aucun chevauchement possible.
+   Sous 1100px, c'est le menu hamburger qui prend le relais (section 3). */
+@media (min-width: 1100px) and (max-width: 1439px) {
+    .nav__list {
+        position: static;
+        transform: none;
+        margin: 0 auto;
+        padding: 0 var(--space-sm);
+        gap: var(--space-sm);
+    }
+
+    .nav__logo,
+    .nav__actions {
+        flex-shrink: 0;
+    }
+
+    .nav__actions {
+        margin-left: 0;
+        gap: var(--space-xs);
+    }
 }
