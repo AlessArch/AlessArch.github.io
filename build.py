@@ -144,6 +144,47 @@ def marquer_evenements(contenu):
     return MOTIF_BALISE_A.sub(remplacer, contenu)
 
 
+# --- Données structurées FAQPage, générées depuis la FAQ visible ---
+# Pour les pages prestations, le JSON-LD FAQPage est reconstruit à chaque
+# build à partir des <details class="faq__item"> de la page : la FAQ
+# visible et les données lues par Google ne peuvent plus diverger.
+# (faq.html et aides-panneaux-solaires.html gèrent leur FAQPage à la main.)
+PAGES_FAQ_AUTO = [
+    "panneaux-solaires.html",
+    "climatisation.html",
+    "climatisation-gainable.html",
+    "thermodynamique.html",
+]
+MARQUEUR_DEBUT_FAQ = "<!-- SWATT: FAQPage générée par build.py -->"
+MARQUEUR_FIN_FAQ = "<!-- /SWATT: FAQPage générée par build.py -->"
+MOTIF_FAQ_ITEM = re.compile(
+    r'<summary class="faq__question">(.*?)<svg.*?</summary>\s*'
+    r'<p class="faq__reponse">(.*?)</p>', re.S)
+
+
+def texte_brut(fragment):
+    import html as _html
+    sans_balises = re.sub(r"<[^>]+>", "", fragment)
+    return re.sub(r"\s+", " ", _html.unescape(sans_balises)).strip()
+
+
+def bloc_faq_jsonld(contenu):
+    import json
+    questions = [
+        {"@type": "Question", "name": texte_brut(q),
+         "acceptedAnswer": {"@type": "Answer", "text": texte_brut(r)}}
+        for q, r in MOTIF_FAQ_ITEM.findall(contenu)
+    ]
+    if not questions:
+        return None
+    donnees = {"@context": "https://schema.org", "@type": "FAQPage",
+               "mainEntity": questions}
+    corps = json.dumps(donnees, ensure_ascii=False, indent=2)
+    corps = "\n".join("    " + l for l in corps.splitlines())
+    return (f'{MARQUEUR_DEBUT_FAQ}\n    <script type="application/ld+json">\n'
+            f'{corps}\n    </script>\n    {MARQUEUR_FIN_FAQ}')
+
+
 def header_pour_page(chemin_relatif):
     """Retourne le HTML du header avec aria-current="page" ajouté
     sur le(s) lien(s) qui pointent vers la page courante — sauf le
@@ -220,6 +261,15 @@ def traiter_fichier(chemin):
         SCRIPT_UMAMI, "</head>", avant=True
     )
     contenu = marquer_evenements(contenu)
+    if nom_fichier in PAGES_FAQ_AUTO:
+        bloc_faq = bloc_faq_jsonld(contenu)
+        if bloc_faq:
+            contenu, _ = injecter_bloc_head(
+                contenu, MARQUEUR_DEBUT_FAQ, MARQUEUR_FIN_FAQ,
+                bloc_faq, MARQUEUR_DEBUT_UMAMI, avant=True
+            )
+        else:
+            print(f"  ⚠️  {nom_fichier} : aucune question FAQ trouvée")
 
     if not ok_header:
         print(f"  ⚠️  {nom_fichier} : aucun <header class=\"header\"> trouvé, ignoré")
