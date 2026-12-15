@@ -66,8 +66,15 @@
 
   <url>
     <loc>https://www.swatt-landes.fr/blog/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://www.swatt-landes.fr/blog/chauffage-climatisation-reversible-biscarrosse.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
 
