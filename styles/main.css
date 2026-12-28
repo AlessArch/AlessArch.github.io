@@ -683,7 +683,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-titre);
+    color: var(--color-noir);
 }
 
 .presentation__point-titre {
@@ -783,7 +783,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-titre);
+    color: var(--color-noir);
 }
 
 .carte-prestation__contenu {
@@ -1239,7 +1239,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-titre);
+    color: var(--color-noir);
     flex-shrink: 0;
 }
 
@@ -1286,14 +1286,14 @@ img {
 .chiffres__nombre {
     font-size: clamp(2rem, 5vw, 3rem);
     font-weight: 700;
-    color: var(--color-titre);
+    color: var(--color-noir);
     line-height: 1.1;
     margin-bottom: var(--space-xs);
 }
 
 .chiffres__label {
     font-size: var(--font-size-sm);
-    color: var(--color-titre);
+    color: var(--color-noir);
     opacity: 0.7;
     line-height: 1.4;
 }
@@ -1673,7 +1673,7 @@ img {
 .membre__tag {
     font-size: var(--font-size-xs);
     font-weight: 700;
-    color: var(--color-titre);
+    color: var(--color-noir);
     background-color: var(--color-jaune);
     padding: var(--space-2xs) var(--space-sm);
     border-radius: var(--radius-full);
@@ -1736,7 +1736,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-titre);
+    color: var(--color-noir);
 }
 
 .faq-page__categorie-titre {
@@ -1871,17 +1871,17 @@ img {
 }
 
 .chantier__badge--climatisation {
-    background-color: #3B82F6;
+    background-color: #2563EB;
     color: var(--color-blanc);
 }
 
 .chantier__badge--gainable {
-    background-color: #6366F1;
+    background-color: #4F46E5;
     color: var(--color-blanc);
 }
 
 .chantier__badge--thermodynamique {
-    background-color: #10B981;
+    background-color: #047857;
     color: var(--color-blanc);
 }
 
@@ -2064,7 +2064,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-titre);
+    color: var(--color-noir);
     flex-shrink: 0;
 }
 
@@ -2132,7 +2132,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-titre);
+    color: var(--color-noir);
     margin-top: 4px;
 }
 
@@ -2424,7 +2424,7 @@ img {
     justify-content: center;
     font-weight: 700;
     font-size: var(--font-size-md);
-    color: var(--color-titre);
+    color: var(--color-noir);
     margin-top: 2px;
 }
 
@@ -2983,7 +2983,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-titre);
+    color: var(--color-noir);
 }
 
 .contact__bloc-label {
@@ -3137,7 +3137,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-titre);
+    color: var(--color-noir);
     margin: 0 auto var(--space-md);
 }
 /* ============================================
@@ -3609,4 +3609,120 @@ img {
 
 .reassurance__lien:hover {
     text-decoration-color: currentColor;
+}
+
+/* ============================================
+   43. LIENS DANS LES RÉPONSES FAQ ET LES CARTES COMMUNES
+   ============================================
+   Sans règle dédiée, ces liens prenaient le bleu par défaut du navigateur,
+   illisible sur fond sombre. Même style que la section 38 : couleur du
+   texte autour, soulignement jaune. */
+.faq__reponse a,
+.commune__texte a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--color-jaune);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+/* ============================================
+   44. BOUTON D'APPEL FIXE (MOBILE)
+   ============================================
+   Sur téléphone, le premier numéro cliquable arrivait après des dizaines
+   d'écrans sur certaines pages. Le bouton est dans partials/footer.html,
+   donc présent partout. z-index sous le header (100) : le menu ouvert et
+   la fenêtre des avis passent au-dessus. */
+.appel-fixe {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .appel-fixe {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        position: fixed;
+        right: var(--space-sm);
+        bottom: calc(var(--space-sm) + env(safe-area-inset-bottom));
+        z-index: 90;
+        padding: 0.75rem 1.25rem;
+        border-radius: var(--radius-full);
+        background-color: var(--color-jaune);
+        color: var(--color-noir);
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Masqué là où il gênerait : il couvrirait les boutons du simulateur
+       ou les champs du formulaire. Le numéro figure déjà sur ces pages. */
+    main:has(.simulateur, .form) ~ .footer .appel-fixe {
+        display: none;
+    }
+
+    /* Place libre en bas de page, pour que le bouton ne cache rien */
+    .footer {
+        padding-bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom));
+    }
+}
+
+/* ============================================
+   45. CORRECTIFS MOBILE
+   ============================================ */
+
+/* Boutons en pleine largeur (cartes formules) : texte centré */
+.btn {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    /* Liens du pied de page : zone tactile d'au moins 24px */
+    .footer__links {
+        gap: var(--space-2xs);
+    }
+
+    .footer__links a,
+    .footer__contact a,
+    .footer__bottom a {
+        display: inline-block;
+        padding: var(--space-2xs) 0;
+    }
+
+    .avis__lire-plus {
+        padding: var(--space-2xs) 0;
+    }
+
+    /* Simulateur : le widget Reonic impose 300px de large au minimum.
+       On réduit les marges autour pour qu'il tienne dès 320px. */
+    .simulateur {
+        padding-left: var(--space-xs);
+        padding-right: var(--space-xs);
+    }
+
+    .simulateur__inner {
+        padding: var(--space-xs) 0;
+    }
+}
+
+/* Très petits écrans : on laisse les colonnes et les boutons rétrécir */
+@media (max-width: 359px) {
+    .btn {
+        white-space: normal;
+    }
+
+    .hero__content,
+    .contact {
+        padding-left: var(--space-sm);
+        padding-right: var(--space-sm);
+    }
+
+    .reassurance__inner {
+        grid-template-columns: 1fr;
+    }
+
+    .contact__inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

@@ -133,7 +133,8 @@ document.querySelectorAll('[data-avis-modal-fermer]').forEach(el => {
 });
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !avisModal.hidden) fermerAvisModal();
+    // avisModal n'existe que sur l'accueil : sans ce test, erreur ailleurs
+    if (e.key === 'Escape' && avisModal && !avisModal.hidden) fermerAvisModal();
 });
 
 // --- Défilement auto + interaction manuelle (souris/doigt) ---
