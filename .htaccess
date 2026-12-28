@@ -5,6 +5,10 @@
 
 RewriteEngine On
 
+# --- Page d'erreur du site ---
+# Chemin local (sans https://) : le serveur renvoie bien le code 404 à Google.
+ErrorDocument 404 /404.html
+
 # --- Forcer HTTPS ---
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
