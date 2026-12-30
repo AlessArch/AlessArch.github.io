@@ -3826,3 +3826,42 @@ img {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* ============================================
+   48. PAGE COMMUNE — PRODUCTION MESURÉE
+   ============================================
+   Reprend le bandeau jaune .chiffres (section 14) avec un titre,
+   deux chiffres et la source. Texte noir : lisible sur le jaune. */
+.chiffres__titre {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--color-noir);
+    text-align: center;
+    margin-bottom: var(--space-md);
+}
+
+.chiffres__inner--duo {
+    max-width: 700px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chiffres__inner--duo .chiffres__nombre {
+    font-size: clamp(1.2rem, 6.2vw, 3rem);
+}
+
+.chiffres__inner--duo .chiffres__label {
+    opacity: 1;
+}
+
+.chiffres__source {
+    max-width: 640px;
+    margin: var(--space-md) auto 0;
+    text-align: center;
+    color: var(--color-noir);
+}
+
+.chiffres__source a {
+    color: var(--color-noir);
+    font-weight: 700;
+    text-decoration: underline;
+}
