@@ -151,6 +151,7 @@ def marquer_evenements(contenu):
 # (faq.html et aides-panneaux-solaires.html gèrent leur FAQPage à la main.)
 PAGES_FAQ_AUTO = [
     "panneaux-solaires.html",
+    "panneaux-solaires-sanguinet.html",
     "climatisation.html",
     "climatisation-gainable.html",
     "thermodynamique.html",
