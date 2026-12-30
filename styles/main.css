@@ -3726,3 +3726,30 @@ img {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* ============================================
+   46. SLOGAN AU-DESSUS DU TITRE (ACCUEIL)
+   ============================================
+   Le H1 annonce désormais le métier et les communes (référencement local).
+   Le slogan reste affiché en petite ligne au-dessus. Le H1 étant plus long,
+   sa taille est un peu réduite et ses lignes sont équilibrées. */
+.hero__slogan {
+    color: var(--color-jaune);
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+}
+
+.hero__title {
+    font-size: clamp(1.75rem, 4.5vw, 3rem);
+}
+
+.hero__title,
+.page-hero__titre {
+    text-wrap: balance;
+}
+
+/* « Parentis-en-Born » ne se coupe pas aux tirets */
+.hero__commune {
+    white-space: nowrap;
+}
