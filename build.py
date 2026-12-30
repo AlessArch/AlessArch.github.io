@@ -152,6 +152,7 @@ def marquer_evenements(contenu):
 PAGES_FAQ_AUTO = [
     "panneaux-solaires.html",
     "panneaux-solaires-sanguinet.html",
+    "panneaux-solaires-parentis-en-born.html",
     "climatisation.html",
     "climatisation-gainable.html",
     "thermodynamique.html",
