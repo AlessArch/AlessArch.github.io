@@ -39,12 +39,16 @@
     "hash": "07a3f7ff878a1e54cd2fe49968103a5a",
     "lastmod": "2026-12-30"
   },
+  "panneaux-solaires-sanguinet.html": {
+    "hash": "ac8c5af05c31f2c16f9d1b22b92ca099",
+    "lastmod": "2026-12-30"
+  },
   "panneaux-solaires.html": {
-    "hash": "c3ba24070c359c4e87bafd6b5510983e",
+    "hash": "0ab32c13e0c4ff2ac783e3fa572331cf",
     "lastmod": "2026-12-30"
   },
   "realisations.html": {
-    "hash": "c28504e103ad645848903d5baa82e538",
+    "hash": "2197b63262ce8232b84a8034f050cf3d",
     "lastmod": "2026-12-30"
   },
   "simulateur.html": {
@@ -56,7 +60,7 @@
     "lastmod": "2026-08-10"
   },
   "zone-intervention.html": {
-    "hash": "fb7e92b256435c6233ec6283af623ed9",
+    "hash": "87ec55cfdb4dce4f3e59c9aa34a2472e",
     "lastmod": "2026-12-30"
   }
 }

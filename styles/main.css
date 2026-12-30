@@ -3753,3 +3753,76 @@ img {
 .hero__commune {
     white-space: nowrap;
 }
+
+/* ============================================
+   47. PAGE COMMUNE — CHANTIER EN 3 PHOTOS
+   ============================================
+   Suite de photos numérotées : 3 colonnes sur ordinateur, 1 sur mobile. */
+.etapes-photos {
+    padding: var(--space-2xl) var(--space-lg);
+    background-color: var(--color-gris-clair);
+}
+
+.etapes-photos__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.etapes-photos__titre {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--color-titre);
+    text-align: center;
+    margin-bottom: var(--space-sm);
+}
+
+.etapes-photos__intro {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+}
+
+.etapes-photos__liste {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.etapes-photos__etape img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: var(--space-md);
+}
+
+.etapes-photos__etape-titre {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--color-titre);
+    margin-bottom: var(--space-xs);
+}
+
+.etapes-photos__texte {
+    line-height: 1.7;
+}
+
+.etapes-photos__lien {
+    text-align: center;
+    margin-top: var(--space-xl);
+}
+
+/* Alterne le fond entre deux blocs de texte qui se suivent */
+.prestation-intro--gris {
+    background-color: var(--color-gris-clair);
+}
+
+@media (max-width: 768px) {
+    .etapes-photos__liste {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
